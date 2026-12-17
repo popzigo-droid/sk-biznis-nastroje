@@ -3,27 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SK Biznis Nástroje 2026 — Kalkulačka čistej mzdy, SZČO odvodov a lokálny extraktor faktúr do Excelu</title>
-  <meta name="description" content="Bezplatné slovenské nástroje pre živnostníkov a firmy: kalkulačka čistej mzdy a SZČO odvodov 2026 (TPP vs. živnosť), lokálny extraktor IČO/IBAN/DPH z faktúr do Excelu bez cloudu a 4K vizuálne podklady." />
-  <meta name="keywords" content="kalkulacka cistej mzdy 2026, szco odvody 2026, pausalne vydavky kalkulacka, tpp vs zivnost, extraktor faktur do excelu, iban ico dic parser, 4k komercne fotky" />
-  <meta property="og:title" content="SK Biznis Nástroje 2026 — Kalkulačka mzdy, SZČO & Extraktor faktúr" />
-  <meta property="og:description" content="Okamžitý výpočet čistej mzdy vs. živnosti 2026 + 100 % lokálny extraktor údajov z faktúr do Excelu priamo v prehliadači." />
+  <title>SK Biznis Nástroje 2026 — Hromadný PDF Extraktor Faktúr → Excel &amp; POHODA XML + Kalkulačka SZČO</title>
+  <meta name="description" content="Bezplatný 100 % lokálny hromadný extraktor PDF faktúr do Excelu (.xlsx) a POHODA XML priamo v prehliadači bez cloudu + Kalkulačka čistej mzdy a SZČO odvodov 2026." />
+  <meta name="keywords" content="prevod pdf faktur do excelu, pohoda xml import zadarmo, extraktor faktur pdf, kalkulacka cistej mzdy 2026, szco odvody 2026, pausalne vydavky, iban ico dic parser" />
+  <meta property="og:title" content="SK Biznis Nástroje 2026 — Hromadný PDF Extraktor Faktúr → Excel & POHODA XML" />
+  <meta property="og:description" content="Pretiahnite desiatky PDF faktúr — za 2 sekundy získate hotový Excel (.xlsx) aj POHODA XML bez odosielania dát na server." />
   <meta property="og:type" content="website" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "SK Biznis Nástroje 2026",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
+    "@type": "SoftwareApplication",
+    "name": "SK Biznis Nástroje 2026 — PDF Faktúry → Excel & POHODA XML",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows",
     "inLanguage": "sk",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
   }
   </script>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111a2e;
+      --bg: #070c18;
+      --card: #10182b;
       --border: #22304d;
       --text: #e6edf7;
       --muted: #93a4c3;
@@ -35,38 +37,33 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #162447, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #162447, var(--bg) 58%);
       color: var(--text);
       line-height: 1.55;
     }
     header {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 18px;
+      padding: 28px 20px 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; }
     .brand span { color: var(--accent); }
     .badge {
       background: rgba(34, 197, 94, 0.14);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
     }
-    main { max-width: 1080px; margin: 0 auto; padding: 0 20px 64px; }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
@@ -76,20 +73,16 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     .tab-btn.active, .tab-btn:hover {
       color: #fff;
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
     }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -97,8 +90,8 @@
       padding: 22px;
     }
     h1 { font-size: 1.85rem; margin: 0 0 8px; line-height: 1.2; }
-    h2 { font-size: 1.22rem; margin: 0 0 14px; color: #fff; }
-    p.sub { color: var(--muted); margin: 0 0 22px; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; color: #fff; }
+    p.sub { color: var(--muted); margin: 0 0 18px; }
     label { display: block; font-size: 0.86rem; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
@@ -107,71 +100,56 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px 13px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-family: inherit;
     }
-    textarea { min-height: 150px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.88rem; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 0.86rem; }
+    .dropzone {
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .kpi {
-      background: #080d19;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+    .dropzone.dragover, .dropzone:hover {
+      border-color: var(--accent2);
+      background: rgba(34, 197, 94, 0.10);
     }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+    .kpi { background: #080d19; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
-    .kpi .val { font-size: 1.38rem; font-weight: 800; margin-top: 4px; color: var(--accent); }
+    .kpi .val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; color: var(--accent); }
     .kpi.green .val { color: var(--accent2); }
     .kpi.gold .val { color: var(--gold); }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #06101f;
-      font-weight: 800;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.94rem;
-      margin-top: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #06101f; font-weight: 800; border: none;
+      border-radius: 10px; padding: 11px 17px; cursor: pointer; text-decoration: none;
+      font-size: 0.93rem; margin-top: 12px;
     }
     .btn.green { background: var(--accent2); color: #04130a; }
+    .btn.gold { background: var(--gold); color: #160e02; }
     .btn.outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 680px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; background: rgba(8, 13, 25, 0.65); }
     .promo-bar {
       margin-top: 22px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(34, 197, 94, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(34, 197, 94, 0.13));
+      border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 16px;
       padding: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
     .price-tag { font-size: 1.35rem; font-weight: 900; color: #86efac; }
+    .status-line { margin-top: 10px; font-size: 0.88rem; color: #86efac; min-height: 22px; }
     footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 20px 44px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 1120px; margin: 0 auto; padding: 24px 20px 44px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
     }
     footer a { color: var(--accent); text-decoration: none; }
   </style>
@@ -179,21 +157,82 @@
 <body>
   <header>
     <div class="brand">SK Biznis <span>Nástroje 2026</span></div>
-    <div class="badge">100 % lokálne v prehliadači · Bez reklám · Bez ukladania dát</div>
+    <div class="badge">100 % lokálne v prehliadači · GDPR bez cloudu · Hromadný PDF → Excel &amp; POHODA XML</div>
   </header>
 
   <main>
-    <h1>Rýchle nástroje pre slovenských živnostníkov, účtovníkov a firmy</h1>
-    <p class="sub">Okamžitý prepočet čistej mzdy vs. SZČO, lokálna extrakcia faktúr do Excelu (CSV) bez odosielania dát na server a profesionálne digitálne podklady bez predplatného.</p>
+    <h1>Hromadný prevod PDF faktúr do Excelu &amp; POHODA XML + Kalkulačka SZČO 2026</h1>
+    <p class="sub">Pretiahnite viacero PDF faktúr naraz. Všetko sa spracuje lokálne priamo vo vašom počítači — žiadne faktúry sa nikam neposielajú.</p>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('calc', this)">1. Kalkulačka Mzda vs. SZČO 2026</button>
-      <button class="tab-btn" onclick="showTab('invoice', this)">2. Extraktor faktúr &amp; IBAN → Excel</button>
-      <button class="tab-btn" onclick="showTab('store', this)">3. PRO Desktop nástroje &amp; 4K podklady</button>
+      <button class="tab-btn active" onclick="showTab('pdf', this)">1. Hromadný PDF Extraktor → Excel (.xlsx) &amp; POHODA XML</button>
+      <button class="tab-btn" onclick="showTab('calc', this)">2. Kalkulačka Mzda vs. SZČO 2026</button>
+      <button class="tab-btn" onclick="showTab('store', this)">3. PRO Desktop Nástroje &amp; 4K Podklady</button>
     </div>
 
-    <!-- TAB 1: CALCULATOR -->
-    <section id="tab-calc" class="panel active">
+    <!-- TAB 1: REAL MULTI-PDF -> XLSX & POHODA XML -->
+    <section id="tab-pdf" class="panel active">
+      <div class="card">
+        <h2>Pretiahnite PDF faktúry (SK / CZ / EU) — okamžitý export do Excelu (.xlsx) a POHODA XML</h2>
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('pdf_files').click()">
+          <div style="font-size:2rem;margin-bottom:6px;">📄➕</div>
+          <div style="font-weight:800;font-size:1.05rem;">Kliknite alebo pretiahnite PDF faktúry sem (aj 20+ súborov naraz)</div>
+          <div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">Podporuje elektronické PDF faktúry aj .txt doklady · Spracovanie 100 % offline v prehliadači</div>
+          <input id="pdf_files" type="file" accept=".pdf,.txt" multiple style="display:none" onchange="handleFiles(this.files)" />
+        </div>
+        <div id="pdf_status" class="status-line"></div>
+
+        <details style="margin-top:10px;">
+          <summary style="cursor:pointer;color:var(--accent);font-weight:700;font-size:0.9rem;">Alebo vložiť text faktúry ručne / otestovať ukážkovú faktúru</summary>
+          <textarea id="inv_text" style="margin-top:10px;">Faktúra č. 2026-0142
+Dodávateľ: Alfa Tech s.r.o., IČO: 51234567, DIČ: 2120987654, IČ DPH: SK2120987654
+IBAN: SK8975000000000012345671
+Variabilný symbol: 20260142
+Dátum vystavenia: 14.12.2026
+Dátum splatnosti: 28.12.2026
+Celkom k úhrade: 1 480,50 EUR</textarea>
+          <button class="btn outline" onclick="parsePastedText()">⚡ Pridať z vloženého textu do tabuľky</button>
+        </details>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Spracované faktúry</div><div class="val" id="kpi_cnt">0</div></div>
+          <div class="kpi green"><div class="lbl">Celková suma (EUR)</div><div class="val" id="kpi_sum">0,00 €</div></div>
+          <div class="kpi gold"><div class="lbl">Zistené duplicity</div><div class="val" id="kpi_dup">0</div></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn green" onclick="exportExcelXlsx()">📊 Stiahnuť Excel (.xlsx)</button>
+          <button class="btn gold" onclick="exportPohodaXml()">🧾 Stiahnuť POHODA XML import</button>
+          <button class="btn outline" onclick="exportCsv()">📥 Stiahnuť CSV</button>
+          <button class="btn outline" style="border-color:#ef4444;color:#fca5a5;" onclick="clearInvoices()">🗑️ Vymazať zoznam</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Súbor</th><th>Číslo faktúry</th><th>IČO</th><th>IČ DPH</th><th>IBAN</th><th>VS</th><th>Splatnosť</th><th>Suma (EUR)</th><th>Stav</th>
+              </tr>
+            </thead>
+            <tbody id="inv_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="promo-bar">
+        <div>
+          <strong style="font-size:1.05rem;">Máte skenované fotky bločkov, obrázkové PDF alebo stovky dokladov mesačne?</strong>
+          <div style="color:var(--muted);font-size:0.9rem;">Desktopová aplikácia <strong>EMA ClipOCR AI v1.0 (EN/SK/CZ)</strong> prečíta aj skeny a obrázky cez lokálne OCR bez mesačného predplatného.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="price-tag">6,90 €</span>
+          <a class="btn green" style="margin-top:0" href="https://buy.polar.sh/polar_cl_SU1RPU8sQHU8xgWrLzg3us85QzFIAgebZLuVl0G10d0" target="_blank" rel="noopener">Získať doživotne →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CALCULATOR -->
+    <section id="tab-calc" class="panel">
       <div class="grid">
         <div class="card">
           <h2>Vstupné údaje (Slovensko 2026)</h2>
@@ -218,58 +257,17 @@
         <div class="card">
           <h2>Výsledok: TPP Zamestnanec vs. SZČO (Paušál 60 %)</h2>
           <div class="kpi-grid">
-            <div class="kpi">
-              <div class="lbl">Čistá mzda (TPP)</div>
-              <div class="val" id="out_net_tpp">0 €</div>
-            </div>
-            <div class="kpi green">
-              <div class="lbl">Čistý príjem SZČO</div>
-              <div class="val" id="out_net_szco">0 €</div>
-            </div>
-            <div class="kpi gold">
-              <div class="lbl">Rozdiel v prospech SZČO</div>
-              <div class="val" id="out_diff">+0 €</div>
-            </div>
+            <div class="kpi"><div class="lbl">Čistá mzda (TPP)</div><div class="val" id="out_net_tpp">0 €</div></div>
+            <div class="kpi green"><div class="lbl">Čistý príjem SZČO</div><div class="val" id="out_net_szco">0 €</div></div>
+            <div class="kpi gold"><div class="lbl">Rozdiel pre SZČO</div><div class="val" id="out_diff">+0 €</div></div>
           </div>
-          <table>
-            <thead><tr><th>Položka (mesačne)</th><th>Zamestnanec (TPP)</th><th>SZČO (Paušál 60 %)</th></tr></thead>
-            <tbody id="calc_rows"></tbody>
-          </table>
-          <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;">* Orientačný výpočet so sadzbami 2026 (ZP zamestnanec 4 %, SP 9,4 %, daň 19 %, SZČO paušál 60 % max 1 666,67 €/mes, daň 15 % pre obrat do 100 000 €).</p>
+          <div class="table-wrap">
+            <table style="min-width:340px;">
+              <thead><tr><th>Položka (mesačne)</th><th>Zamestnanec</th><th>SZČO (60 %)</th></tr></thead>
+              <tbody id="calc_rows"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
-
-      <div class="promo-bar">
-        <div>
-          <strong style="font-size:1.05rem;">Spracúvate desiatky PDF faktúr a bločkov každý mesiac?</strong>
-          <div style="color:var(--muted);font-size:0.9rem;">EMA ClipOCR AI v1.0 (EN/SK/CZ) vytiahne text a tabuľky z PDF a fotiek 100 % lokálne bez mesačného predplatného.</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <span class="price-tag">6,90 €</span>
-          <a class="btn green" style="margin-top:0" href="https://buy.polar.sh/polar_cl_SU1RPU8sQHU8xgWrLzg3us85QzFIAgebZLuVl0G10d0" target="_blank" rel="noopener">Získať jednorazovo →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: LOCAL INVOICE EXTRACTOR -->
-    <section id="tab-invoice" class="panel">
-      <div class="card">
-        <h2>Lokálny extraktor IČO, DIČ, IČ DPH, IBAN a súm do Excelu (CSV)</h2>
-        <p class="sub" style="margin-bottom:10px;">Vložte text jednej alebo viacerých faktúr (Ctrl+C z PDF alebo e-mailu). Spracovanie prebieha výlučne vo vašom prehliadači — nič sa nikam neposiela.</p>
-        <textarea id="inv_text">Faktúra č. 2026-0142
-Dodávateľ: Alfa Tech s.r.o., IČO: 51234567, DIČ: 2120987654, IČ DPH: SK2120987654
-IBAN: SK8975000000000012345671
-Variabilný symbol: 20260142
-Dátum splatnosti: 28.12.2026
-Celkom k úhrade: 1 480,50 EUR</textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn" onclick="parseInvoices()">⚡ Extrahovať údaje z faktúry</button>
-          <button class="btn outline" onclick="downloadInvCsv()">📥 Exportovať výsledok do Excelu (.csv)</button>
-        </div>
-        <table>
-          <thead><tr><th>Pole</th><th>Nájdená hodnota</th></tr></thead>
-          <tbody id="inv_out"></tbody>
-        </table>
       </div>
     </section>
 
@@ -278,28 +276,28 @@ Celkom k úhrade: 1 480,50 EUR</textarea>
       <div class="grid">
         <div class="card">
           <h2>EMA 4K B2B Commercial Photo Pack (20× UHD)</h2>
-          <p class="sub">20 ostrých komerčných fotografií v natívnom 4K (`3840×2160`) s čistým priestorom na reklamný text + anglické SEO CSV + plná komerčná licencia pre weby a reklamy.</p>
+          <p class="sub">20 ostrých komerčných fotografií v natívnom 4K (3840×2160) s čistým priestorom na reklamný text + anglické SEO CSV + plná komerčná licencia pre weby a reklamy.</p>
           <div class="price-tag">9,90 € <span style="font-size:0.82rem;color:var(--muted);font-weight:500;">jednorazovo</span></div>
           <a class="btn green" href="https://buy.polar.sh/polar_cl_6u3HKus7k7e5kxy45kka6l2955VBFaeLOvQmw4TBq1P" target="_blank" rel="noopener">Kúpiť a stiahnuť ZIP →</a>
         </div>
 
         <div class="card">
           <h2>EMA 3D PBR Assets Pack v2 (4× GLB)</h2>
-          <p class="sub">4 overené 3D PBR modely v čistom `.glb` formáte pripravené priamo pre Unity, Unreal Engine, Godot, Three.js aj Blender s komerčnou licenciou.</p>
+          <p class="sub">4 overené 3D PBR modely v čistom .glb formáte pripravené pre Unity, Unreal Engine, Godot, Three.js aj Blender s komerčnou licenciou.</p>
           <div class="price-tag">4,90 € <span style="font-size:0.82rem;color:var(--muted);font-weight:500;">jednorazovo</span></div>
           <a class="btn green" href="https://buy.polar.sh/polar_cl_QqyJZR2L4AhJJMAsWPG8aVEbdYchvzxkzjmoP0JGELl" target="_blank" rel="noopener">Kúpiť a stiahnuť ZIP →</a>
         </div>
 
         <div class="card">
           <h2>EMA ClipOCR AI v1.0 (EN / SK / CZ)</h2>
-          <p class="sub">Lokálny nástroj pre Windows na bleskové vyťahovanie textu, faktúr a skenov zo snímok obrazovky a PDF dokumentov — bez predplatného a bez cloudu.</p>
+          <p class="sub">Lokálny nástroj pre Windows na bleskové vyťahovanie textu, faktúr a skenov zo snímok obrazovky a obrázkových PDF — bez cloudu a bez predplatného.</p>
           <div class="price-tag">6,90 € <span style="font-size:0.82rem;color:var(--muted);font-weight:500;">jednorazovo</span></div>
           <a class="btn green" href="https://buy.polar.sh/polar_cl_SU1RPU8sQHU8xgWrLzg3us85QzFIAgebZLuVl0G10d0" target="_blank" rel="noopener">Kúpiť na Polar.sh →</a>
         </div>
 
         <div class="card">
-          <h2>EMA TurboCore AI v1.0 &amp; Emma v4.1 PRO</h2>
-          <p class="sub">Lokálna optimalizácia výkonu Windows (`4,90 €`) a 3D interaktívny desktop spoločník Emma v4.1 PRO (`4,90 €`) s bezpečnou platbou kartou cez Polar.sh.</p>
+          <h2>EMA TurboCore AI &amp; Emma v4.1 PRO</h2>
+          <p class="sub">Lokálna optimalizácia výkonu Windows (4,90 €) a 3D interaktívny desktop spoločník Emma v4.1 PRO (4,90 €) s bezpečnou platbou kartou cez Polar.sh.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a class="btn outline" href="https://buy.polar.sh/polar_cl_VpYS2MyAiYZkEaIZcDMmUgncgIqiGJaBor7bs1Kx2l8" target="_blank" rel="noopener">TurboCore (4,90 €)</a>
             <a class="btn outline" href="https://buy.polar.sh/polar_cl_hr9nTKIDGF0dw1m6MedmcxBR9rKvXKDLnPO7r14Inbu" target="_blank" rel="noopener">Emma PRO (4,90 €)</a>
@@ -310,7 +308,7 @@ Celkom k úhrade: 1 480,50 EUR</textarea>
   </main>
 
   <footer>
-    <div>© 2026 EMAVema Studio · Všetky výpočty bežia 100 % lokálne v prehliadači.</div>
+    <div>© 2026 EMAVema Studio · Všetky PDF faktúry aj výpočty sa spracúvajú 100 % lokálne vo vašom prehliadači.</div>
     <div>
       <a href="https://emavema.itch.io" target="_blank" rel="noopener">Katalóg itch.io</a> ·
       <a href="https://apify.com/emavema" target="_blank" rel="noopener">Apify MCP API</a> ·
@@ -319,8 +317,12 @@ Celkom k úhrade: 1 480,50 EUR</textarea>
   </footer>
 
   <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    let invoiceRows = [];
     let lastCalcData = [];
-    let lastInvData = [];
 
     function showTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -329,34 +331,169 @@ Celkom k úhrade: 1 480,50 EUR</textarea>
       btn.classList.add('active');
     }
 
-    function fmt(n) { return n.toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+    function fmt(n) { return (Number(n) || 0).toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+
+    // Drag & Drop handlers
+    const dz = document.getElementById('dropzone');
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+    dz.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
+
+    async function extractPdfText(file) {
+      if (file.name.toLowerCase().endsWith('.txt')) return await file.text();
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      let full = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        full += content.items.map(it => it.str).join(' ') + '\n';
+      }
+      return full;
+    }
+
+    function parseInvoiceText(filename, txt) {
+      const pick = (re) => { const m = txt.match(re); return m ? m[1].trim() : ''; };
+      const allAmounts = [...txt.matchAll(/(\d{1,3}(?:[\s\u00A0]\d{3})*(?:[.,]\d{2})|\d+(?:[.,]\d{2}))\s*(?:€|EUR)/gi)]
+        .map(m => parseFloat(m[1].replace(/[\s\u00A0]/g, '').replace(',', '.')))
+        .filter(v => !isNaN(v) && v > 0);
+      const total = allAmounts.length ? Math.max(...allAmounts) : 0;
+      const invNo = pick(/(?:fakt[úu]ra\s*(?:č\.?|cislo|#)?[:\s]+)([A-Z0-9\-\/]{3,24})/i) || filename.replace(/\.[^.]+$/, '');
+      const ico = pick(/IČO[:\s]+(\d{6,10})/i);
+      const icdph = pick(/IČ\s*DPH[:\s]+([A-Z]{2}\d{8,12})/i);
+      const iban = pick(/(SK\d{2}[\s0-9]{18,28}|CZ\d{2}[\s0-9]{18,28})/i).replace(/\s+/g, '');
+      const vs = pick(/(?:VS|variabiln[ýy]\s*symbol)[:\s]+(\d{3,15})/i);
+      const due = pick(/(?:splatnost[ií]?|due\s*date)[:\s]+(\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{2}-\d{2})/i);
+      const isScan = txt.trim().length < 25;
+      return { filename, invNo, ico, icdph, iban, vs, due, total, status: isScan ? '⚠️ Sken (potrebné OCR)' : '✅ OK' };
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const st = document.getElementById('pdf_status');
+      st.textContent = `⏳ Spracúvam ${files.length} súbor(ov) lokálne v prehliadači...`;
+      let ok = 0;
+      for (const f of files) {
+        try {
+          const text = await extractPdfText(f);
+          invoiceRows.push(parseInvoiceText(f.name, text));
+          ok++;
+        } catch (err) {
+          invoiceRows.push({ filename: f.name, invNo: 'CHYBA', ico: '', icdph: '', iban: '', vs: '', due: '', total: 0, status: '❌ Chyba PDF' });
+        }
+      }
+      renderInvoices();
+      st.textContent = `✅ Hotovo: spracovaných ${ok}/${files.length} súborov (100 % lokálne bez cloudu).`;
+    }
+
+    function parsePastedText() {
+      const txt = document.getElementById('inv_text').value || '';
+      if (!txt.trim()) return;
+      invoiceRows.push(parseInvoiceText('ukazka_faktura.txt', txt));
+      renderInvoices();
+      document.getElementById('pdf_status').textContent = '✅ Ukážková faktúra pridaná — môžete stiahnuť Excel (.xlsx) alebo POHODA XML.';
+    }
+
+    function clearInvoices() {
+      invoiceRows = [];
+      renderInvoices();
+      document.getElementById('pdf_status').textContent = 'Zoznam vymazaný.';
+    }
+
+    function renderInvoices() {
+      const seen = new Set();
+      let dups = 0, sum = 0;
+      const html = invoiceRows.map(r => {
+        const key = (r.invNo + '|' + r.ico + '|' + r.total).toLowerCase();
+        const isDup = r.invNo && seen.has(key);
+        if (isDup) dups++; else seen.add(key);
+        sum += Number(r.total) || 0;
+        const badge = isDup ? '⚠️ Duplicita' : r.status;
+        return `<tr>
+          <td>${r.filename}</td><td><strong>${r.invNo}</strong></td><td>${r.ico || '—'}</td><td>${r.icdph || '—'}</td>
+          <td>${r.iban || '—'}</td><td>${r.vs || '—'}</td><td>${r.due || '—'}</td>
+          <td><strong>${fmt(r.total)}</strong></td><td>${badge}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('inv_tbody').innerHTML = html;
+      document.getElementById('kpi_cnt').textContent = invoiceRows.length;
+      document.getElementById('kpi_sum').textContent = fmt(sum);
+      document.getElementById('kpi_dup').textContent = dups;
+    }
+
+    function exportExcelXlsx() {
+      if (!invoiceRows.length) return alert('Najprv pridajte aspoň jednu faktúru.');
+      if (!window.XLSX) return exportCsv();
+      const wsData = [
+        ['Súbor', 'Číslo faktúry', 'IČO', 'IČ DPH', 'IBAN', 'Variabilný symbol', 'Splatnosť', 'Suma EUR', 'Stav'],
+        ...invoiceRows.map(r => [r.filename, r.invNo, r.ico, r.icdph, r.iban, r.vs, r.due, Number(r.total) || 0, r.status]),
+        ['SPOLU', '', '', '', '', '', '', { f: `SUM(H2:H${invoiceRows.length + 1})` }, '']
+      ];
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      ws['!cols'] = [{ wch: 24 }, { wch: 16 }, { wch: 12 }, { wch: 15 }, { wch: 26 }, { wch: 14 }, { wch: 13 }, { wch: 13 }, { wch: 18 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Faktury_2026');
+      XLSX.writeFile(wb, 'SK_Faktury_Export_2026.xlsx');
+    }
+
+    function toIsoDate(d) {
+      if (!d) return new Date().toISOString().slice(0, 10);
+      const m = d.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : d;
+    }
+
+    function escXml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+    function exportPohodaXml() {
+      if (!invoiceRows.length) return alert('Najprv pridajte aspoň jednu faktúru.');
+      const items = invoiceRows.map((r, idx) => `  <dat:dataPackItem id="INV-${idx + 1}" version="2.0">
+    <inv:invoice version="2.0">
+      <inv:invoiceHeader>
+        <inv:invoiceType>receivedInvoice</inv:invoiceType>
+        <inv:number><typ:numberRequested>${escXml(r.invNo)}</typ:numberRequested></inv:number>
+        <inv:symVar>${escXml(r.vs || r.invNo.replace(/\D/g, '').slice(0, 10))}</inv:symVar>
+        <inv:dateDue>${toIsoDate(r.due)}</inv:dateDue>
+        <inv:partnerIdentity><typ:address><typ:ico>${escXml(r.ico)}</typ:ico><typ:icDph>${escXml(r.icdph)}</typ:icDph></typ:address></inv:partnerIdentity>
+        <inv:account><typ:iban>${escXml(r.iban)}</typ:iban></inv:account>
+      </inv:invoiceHeader>
+      <inv:invoiceSummary>
+        <inv:homeCurrency><typ:priceNone>${(Number(r.total) || 0).toFixed(2)}</typ:priceNone></inv:homeCurrency>
+      </inv:invoiceSummary>
+    </inv:invoice>
+  </dat:dataPackItem>`).join('\n');
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<dat:dataPack id="EMA2026" ico="" application="SKBiznisNastroje" version="2.0" note="Import faktur do POHODA" xmlns:dat="http://www.stormware.cz/schema/version_2/data.xsd" xmlns:inv="http://www.stormware.cz/schema/version_2/invoice.xsd" xmlns:typ="http://www.stormware.cz/schema/version_2/type.xsd">\n${items}\n</dat:dataPack>\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml;charset=utf-8;' }));
+      a.download = 'POHODA_Import_Faktury_2026.xml';
+      a.click();
+    }
+
+    function exportCsv() {
+      if (!invoiceRows.length) return alert('Najprv pridajte aspoň jednu faktúru.');
+      const csv = '\uFEFFSubor;Cislo faktury;ICO;IC DPH;IBAN;VS;Splatnost;Suma EUR;Stav\n' +
+        invoiceRows.map(r => [r.filename, r.invNo, r.ico, r.icdph, r.iban, r.vs, r.due, (Number(r.total) || 0).toFixed(2).replace('.', ','), r.status].join(';')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'SK_Faktury_Export_2026.csv';
+      a.click();
+    }
 
     function recalc() {
       const g = Math.max(0, parseFloat(document.getElementById('gross').value) || 0);
       const useNczd = document.getElementById('nczd').value === '1';
       const szcoMode = document.getElementById('szco_sp').value;
-
-      // TPP
-      const zpTpp = g * 0.04;
-      const spTpp = g * 0.094;
-      const czdTpp = Math.max(0, g - zpTpp - spTpp - (useNczd ? 479 : 0));
-      const taxTpp = czdTpp * 0.19;
+      const zpTpp = g * 0.04, spTpp = g * 0.094;
+      const taxTpp = Math.max(0, g - zpTpp - spTpp - (useNczd ? 479 : 0)) * 0.19;
       const netTpp = g - zpTpp - spTpp - taxTpp;
-      const employerCost = g * 1.362;
-
-      // SZCO (pausal 60% capped at 20000/12 = 1666.67/m)
       const pausal = Math.min(g * 0.60, 1666.67);
-      const zpSzco = 107.25;
-      const spSzco = szcoMode === 'min' ? 237.02 : 0;
-      const zdSzco = Math.max(0, g - pausal - zpSzco - spSzco - (useNczd ? 479 : 0));
-      const taxSzco = zdSzco * 0.15;
+      const zpSzco = 107.25, spSzco = szcoMode === 'min' ? 237.02 : 0;
+      const taxSzco = Math.max(0, g - pausal - zpSzco - spSzco - (useNczd ? 479 : 0)) * 0.15;
       const netSzco = g - zpSzco - spSzco - taxSzco;
       const diff = netSzco - netTpp;
-
       document.getElementById('out_net_tpp').textContent = fmt(netTpp);
       document.getElementById('out_net_szco').textContent = fmt(netSzco);
       document.getElementById('out_diff').textContent = (diff >= 0 ? '+' : '') + fmt(diff);
-
       lastCalcData = [
         ['Hrubá mzda / Fakturácia', fmt(g), fmt(g)],
         ['Zdravotné poistenie', fmt(zpTpp), fmt(zpSzco)],
@@ -364,55 +501,21 @@ Celkom k úhrade: 1 480,50 EUR</textarea>
         ['Paušálne výdavky (60 %)', '0,00 €', fmt(pausal)],
         ['Daň z príjmu', fmt(taxTpp), fmt(taxSzco)],
         ['Čistý mesačný príjem', fmt(netTpp), fmt(netSzco)],
-        ['Superhrubá cena práce (zamestnávateľ)', fmt(employerCost), '—'],
+        ['Cena práce zamestnávateľa', fmt(g * 1.362), '—'],
       ];
-      document.getElementById('calc_rows').innerHTML = lastCalcData
-        .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}</strong></td></tr>`)
-        .join('');
+      document.getElementById('calc_rows').innerHTML = lastCalcData.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}</strong></td></tr>`).join('');
     }
 
     function exportCalcCsv() {
       const csv = '\uFEFFPolozka;TPP Zamestnanec;SZCO Pausal 60%\n' + lastCalcData.map(r => r.join(';')).join('\n');
-      downloadBlob(csv, 'porovnanie_tpp_vs_szco_2026.csv');
-    }
-
-    function parseInvoices() {
-      const txt = document.getElementById('inv_text').value || '';
-      const pick = (re) => { const m = txt.match(re); return m ? m[1].trim() : 'Nenájdené'; };
-      const amounts = [...txt.matchAll(/(\d{1,3}(?:[\s\u00A0]\d{3})*(?:[.,]\d{2})|\d+(?:[.,]\d{2}))\s*(?:€|EUR)/gi)].map(m => m[1]);
-      const sumEur = amounts.reduce((acc, s) => acc + (parseFloat(s.replace(/[\s\u00A0]/g, '').replace(',', '.')) || 0), 0);
-
-      lastInvData = [
-        ['Číslo faktúry', pick(/(?:fakt[úu]ra\s*(?:č\.?|cislo|#)?[:\s]+)([A-Z0-9\-\/]{3,24})/i)],
-        ['IČO', pick(/IČO[:\s]+(\d{6,10})/i)],
-        ['DIČ', pick(/DIČ[:\s]+(\d{8,12})/i)],
-        ['IČ DPH', pick(/IČ\s*DPH[:\s]+([A-Z]{2}\d{8,12})/i)],
-        ['IBAN', pick(/(SK\d{2}[\s0-9]{18,28}|CZ\d{2}[\s0-9]{18,28})/i)],
-        ['Variabilný symbol', pick(/(?:VS|variabiln[ýy]\s*symbol)[:\s]+(\d{3,15})/i)],
-        ['Dátum splatnosti', pick(/(?:splatnost[ií]?|due\s*date)[:\s]+(\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{2}-\d{2})/i)],
-        ['Nájdené sumy (EUR)', amounts.length ? amounts.join(', ') : 'Nenájdené'],
-        ['Súčet nájdených súm', fmt(sumEur)],
-      ];
-      document.getElementById('inv_out').innerHTML = lastInvData
-        .map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td></tr>`)
-        .join('');
-    }
-
-    function downloadInvCsv() {
-      if (!lastInvData.length) parseInvoices();
-      const csv = '\uFEFFPole;Hodnota\n' + lastInvData.map(r => r.join(';')).join('\n');
-      downloadBlob(csv, 'extrahovana_faktura_excel.csv');
-    }
-
-    function downloadBlob(content, filename) {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8;' }));
-      a.download = filename;
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'porovnanie_tpp_vs_szco_2026.csv';
       a.click();
     }
 
     recalc();
-    parseInvoices();
+    parsePastedText();
   </script>
 </body>
 </html>
